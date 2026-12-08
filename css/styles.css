@@ -381,6 +381,14 @@ h1 {
 .carousel-track {
   display: flex;
   width: max-content;
+}
+
+/* Bucle infinito: dos grupos idénticos, cada uno se desplaza exactamente su
+   propio ancho. Animar cada grupo por separado (y no la pista entera) evita
+   capas gigantes, que en móviles dejan fotos sin pintar al final del bucle. */
+.carousel-group {
+  display: flex;
+  flex-shrink: 0;
   /* 15 fotos: misma velocidad de paso que antes con 7 (34s) */
   animation: auto-carousel 73s linear infinite;
 }
@@ -393,7 +401,8 @@ h1 {
   overflow: hidden;
   box-shadow: 0 6px 16px rgba(67, 44, 18, 0.12);
   border: 1px solid rgba(141, 93, 36, 0.18);
-  height: 130px;
+  /* Misma proporción que las fotos generadas (640x366) */
+  aspect-ratio: 640 / 366;
 }
 
 .carousel-slide img {
@@ -791,7 +800,7 @@ h1 {
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
   }
 }
 
@@ -823,7 +832,7 @@ h1 {
 
 @media (max-width: 920px) {
   .carousel-section {
-    --carousel-card-width: 44vw;
+    --carousel-card-width: min(44vw, 300px);
   }
 }
 
@@ -863,7 +872,7 @@ h1 {
   }
 
   .carousel-section {
-    --carousel-card-width: 60vw;
+    --carousel-card-width: min(74vw, 300px);
   }
 
   main {
@@ -1197,9 +1206,6 @@ h1 {
     --carousel-card-width: 280px;
   }
 
-  .carousel-slide {
-    height: 160px;
-  }
 }
 
 /* Centrado fino de los iconos dentro de los nodos de la ruta:
