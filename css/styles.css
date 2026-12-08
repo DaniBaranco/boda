@@ -371,7 +371,7 @@ h1 {
 }
 
 .carousel-section {
-  --carousel-card-width: 220px;
+  --carousel-card-width: 260px;
   --carousel-gap: 0.6rem;
   margin-top: 0;
   overflow: hidden;
@@ -401,8 +401,8 @@ h1 {
   overflow: hidden;
   box-shadow: 0 6px 16px rgba(67, 44, 18, 0.12);
   border: 1px solid rgba(141, 93, 36, 0.18);
-  /* Misma proporción que las fotos generadas (640x366) */
-  aspect-ratio: 640 / 366;
+  /* Cuadradas, como las fotos generadas (720x720) */
+  aspect-ratio: 1;
 }
 
 .carousel-slide img {
@@ -872,7 +872,7 @@ h1 {
   }
 
   .carousel-section {
-    --carousel-card-width: min(74vw, 300px);
+    --carousel-card-width: min(78vw, 320px);
   }
 
   main {
@@ -1203,7 +1203,7 @@ h1 {
   }
 
   .carousel-section {
-    --carousel-card-width: 280px;
+    --carousel-card-width: 300px;
   }
 
 }
