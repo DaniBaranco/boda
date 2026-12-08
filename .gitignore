@@ -12,3 +12,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Fotos originales del carrusel (varios MB cada una): la web solo usa las
+# copias reducidas de images/carrusel/web/ (ver scripts/build_carousel.py)
+images/carrusel/*
+!images/carrusel/web/

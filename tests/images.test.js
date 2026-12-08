@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, statSync } from "fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
 
 const IMAGES_DIR = "./images";
+const CAROUSEL_DIR = "./images/carrusel/web";
 const EXPECTED_IMAGES = [
-  "labanda.png",
+  "Laurel_print.png",
+  "finca_exterior.jpg",
   "finca.png",
   "church.png",
   "iglesia-torrelaguna.png",
@@ -29,11 +31,16 @@ test("todas las imágenes esperadas existen", () => {
   });
 });
 
-test("archivo labanda.png existe y tiene tamaño > 0", () => {
-  const filePath = join(IMAGES_DIR, "labanda.png");
-  assert.ok(existsSync(filePath), "labanda.png debe existir");
-  const stats = statSync(filePath);
-  assert.ok(stats.size > 0, "labanda.png debe tener contenido");
+test("el carrusel usa fotos web que existen y son ligeras", () => {
+  const html = readFileSync("index.html", "utf-8");
+  const slides = [...new Set([...html.matchAll(/\.\/images\/carrusel\/web\/([\w-]+\.jpg)/g)].map((m) => m[1]))];
+  assert.ok(slides.length > 0, "el carrusel debe usar fotos de images/carrusel/web/");
+  slides.forEach((slide) => {
+    const filePath = join(CAROUSEL_DIR, slide);
+    assert.ok(existsSync(filePath), `${slide} debe existir`);
+    // Los originales pesan varios MB: al carrusel solo deben llegar las versiones reducidas.
+    assert.ok(statSync(filePath).size < 200 * 1024, `${slide} debe pesar menos de 200 KB`);
+  });
 });
 
 test("las imágenes .png son válidas (tamaño > 100 bytes)", () => {

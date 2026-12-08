@@ -10,7 +10,9 @@
     <title>Almu & Dani | Boda 03-07-2027</title>
 
     <meta name="theme-color" content="#8d62ff" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/favicon-192.png?v=2" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=2" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +24,7 @@
     <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="./vendor/bootstrap-icons/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="./vendor/aos/aos.css" />
-    <link rel="stylesheet" href="./css/styles.css?v=30" />
+    <link rel="stylesheet" href="./css/styles.css?v=42" />
     <!-- Confetti library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.min.js" defer></script>
     <script src="./vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
@@ -58,18 +60,22 @@
         aria-expanded="false"
         aria-controls="couplePhonePanel"
       >
-        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+        <img src="./icons/flaticon/phone-call.png" alt="" width="128" height="128" />
       </button>
       <div id="couplePhonePanel" class="phone-panel" aria-hidden="true">
         <p class="phone-panel-eyebrow">Llámanos cuando quieras</p>
         <p class="phone-panel-name">Almu</p>
-        <a href="https://wa.me/34600123456" target="_blank" rel="noreferrer noopener">+34 600 123 456</a>
+        <a href="https://wa.me/34620534553" target="_blank" rel="noreferrer noopener">+34 620 53 45 53</a>
         <p class="phone-panel-name">Dani</p>
-        <a href="https://wa.me/34600654321" target="_blank" rel="noreferrer noopener">+34 600 654 321</a>
+        <a href="https://wa.me/34646341775" target="_blank" rel="noreferrer noopener">+34 646 34 17 75</a>
       </div>
-      <span class="site-logo-icon" role="img" aria-label="Logo de la boda">
-        <i class="bi bi-hearts" aria-hidden="true"></i>
-      </span>
+      <img
+        class="site-logo-icon"
+        src="./images/Laurel_print.png"
+        alt="Logo de la boda"
+        width="512"
+        height="512"
+      />
       <a class="brand" href="./index.html">Almu & Dani</a>
       <p class="site-date" data-wedding-field="date">03-07-2027</p>
     </header>
@@ -118,9 +124,9 @@
           <span class="roadmap-progress" data-roadmap-progress aria-hidden="true"></span>
 
           <li class="stop" id="stop-ceremonia" data-stop>
-            <span class="stop-node"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>
+            <span class="stop-node"><img src="./icons/flaticon/church.png" alt="" width="128" height="128" /></span>
             <article class="stop-card glass-panel">
-              <span class="stop-time">18:30</span>
+              <span class="stop-time">Hora aún por confirmar</span>
               <h3>Ceremonia</h3>
               <p class="stop-place">
                 <strong data-wedding-field="ceremony">Iglesia de Santa María Magdalena</strong><br />
@@ -140,9 +146,9 @@
           </li>
 
           <li class="stop" id="stop-coctel" data-stop>
-            <span class="stop-node"><i class="bi bi-cup-straw" aria-hidden="true"></i></span>
+            <span class="stop-node"><img src="./icons/flaticon/cocktail.png" alt="" width="128" height="128" /></span>
             <article class="stop-card glass-panel">
-              <span class="stop-time">20:00</span>
+              <span class="stop-time">Hora aún por confirmar</span>
               <h3>Recepción y cóctel</h3>
               <p class="stop-place">
                 <strong data-wedding-field="venue">Finca Casa de Oficios</strong><br />
@@ -162,7 +168,7 @@
           </li>
 
           <li class="stop" id="stop-banquete" data-stop>
-            <span class="stop-node"><i class="bi bi-cake2" aria-hidden="true"></i></span>
+            <span class="stop-node"><img src="./icons/flaticon/wedding-dinner.png" alt="" width="128" height="128" /></span>
             <article class="stop-card glass-panel">
               <span class="stop-time">A continuación</span>
               <h3>Banquete</h3>
@@ -171,13 +177,13 @@
                 indicalo en el formulario y lo dejamos todo confirmado con el catering.
               </p>
               <figure class="stop-photo">
-                <img src="./images/mesas_finca.jpg" alt="Mesas preparadas para invitados" loading="lazy" />
+                <img src="./images/finca_exterior.jpg" alt="Mesas del banquete en el jardín de la finca, con farolillos al atardecer" loading="lazy" />
               </figure>
             </article>
           </li>
 
           <li class="stop" id="stop-fiesta" data-stop>
-            <span class="stop-node"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></span>
+            <span class="stop-node"><img src="./icons/flaticon/disco-ball.png" alt="" width="128" height="128" /></span>
             <article class="stop-card glass-panel">
               <span class="stop-time">Hasta que el cuerpo aguante</span>
               <h3>¡Fiesta!</h3>
@@ -195,21 +201,38 @@
 
       <section class="carousel-section glass-panel" aria-label="Ambiente de la celebración" data-aos="fade-up">
         <div class="carousel-track">
-          <figure class="carousel-slide"><img src="./images/entrada_finca.jpeg" alt="Entrada de la finca" /></figure>
-          <figure class="carousel-slide"><img src="./images/mesas_finca.jpg" alt="Mesas preparadas para invitados" /></figure>
-          <figure class="carousel-slide"><img src="./images/wedding-venue.jpg" alt="Espacio principal del evento" /></figure>
-          <figure class="carousel-slide"><img src="./images/entrada_finca.jpeg" alt="Zona de acceso a la finca" /></figure>
-          <figure class="carousel-slide"><img src="./images/mesas_finca.jpg" alt="Detalle de la decoración de mesas" /></figure>
-          <figure class="carousel-slide"><img src="./images/wedding-venue.jpg" alt="Vista general del entorno de la boda" /></figure>
-          <figure class="carousel-slide"><img src="./images/entrada_finca.jpeg" alt="Camino de entrada a la celebración" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-01.jpg" alt="Almu y Dani en la playa al atardecer" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-02.jpg" alt="Selfi de Almu y Dani con el anillo de pedida" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-03.jpg" alt="Almu y Dani de fiesta al atardecer" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-04.jpg" alt="Almu y Dani abrigados junto al mar" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-05.jpg" alt="Almu y Dani sentados ante unas ruinas de ladrillo" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-06.jpg" alt="Almu y Dani sentados entre hortensias" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-07.jpg" alt="Almu y Dani en un mirador sobre el mar" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-08.jpg" alt="Almu y Dani besándose frente a una catedral" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-09.jpg" alt="Almu y Dani en un jardín en otoño" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-10.jpg" alt="Almu y Dani en un mirador con una fortaleza al fondo" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-11.jpg" alt="Almu y Dani junto a un río con un puente antiguo" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-12.jpg" alt="Almu y Dani en un concierto" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-13.jpg" alt="Almu y Dani a la orilla de un lago verde" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-14.jpg" alt="Almu y Dani paseando de la mano en otoño" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide"><img src="./images/carrusel/web/carrusel-15.jpg" alt="Almu y Dani ante un muro de buganvillas" width="640" height="366" decoding="async" /></figure>
 
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/entrada_finca.jpeg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/mesas_finca.jpg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/wedding-venue.jpg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/entrada_finca.jpeg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/mesas_finca.jpg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/wedding-venue.jpg" alt="" /></figure>
-          <figure class="carousel-slide" aria-hidden="true"><img src="./images/entrada_finca.jpeg" alt="" /></figure>
+          <!-- Copia idéntica para que el bucle no tenga salto -->
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-01.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-02.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-03.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-04.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-05.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-06.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-07.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-08.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-09.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-10.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-11.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-12.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-13.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-14.jpg" alt="" width="640" height="366" decoding="async" /></figure>
+          <figure class="carousel-slide" aria-hidden="true"><img src="./images/carrusel/web/carrusel-15.jpg" alt="" width="640" height="366" decoding="async" /></figure>
         </div>
       </section>
 
@@ -309,8 +332,8 @@
           <summary>¿Hasta cuándo puedo confirmar asistencia?</summary>
           <div class="faq-content">
             <p>
-              Puedes confirmar tu asistencia hasta un mes antes de la boda, es decir, hasta el 3 de junio de 2027.
-              Aun así, te recomendamos hacerlo cuanto antes para ayudarnos con la organización.
+              Cuanto antes, mejor: nos ayudas muchísimo con la organización. Como muy tarde, necesitamos tu
+              confirmación mes y medio antes de la boda, es decir, hasta el <strong>19 de mayo de 2027</strong>.
             </p>
           </div>
         </details>
@@ -332,7 +355,7 @@
       <section class="preboda-section" aria-label="Preboda" data-aos="fade-up">
         <div class="preboda-inner">
           <div class="preboda-text">
-            <p class="preboda-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Antes de la gran fiesta</p>
+            <p class="preboda-eyebrow"><img class="preboda-eyebrow-icon" src="./icons/flaticon/cheers.png" alt="" width="128" height="128" /> Antes de la gran fiesta</p>
             <h2>¿Te apuntas a la preboda?</h2>
             <p class="preboda-desc">
               El día antes de la boda nos gustaría reunirnos con los que quieran venir a tomar algo
@@ -379,6 +402,13 @@
         </div>
       </section>
 
+      <!-- Atribución obligatoria de la licencia gratuita de Flaticon -->
+      <p class="site-credits">
+        Iconos de
+        <a href="https://www.magnific.com" title="Magnific" target="_blank" rel="noreferrer noopener">Magnific</a>
+        en
+        <a href="https://www.flaticon.com/" title="Flaticon" target="_blank" rel="noreferrer noopener">www.flaticon.com</a>
+      </p>
     </main>
 
     <div class="mobile-cta-group">
@@ -408,11 +438,23 @@
       </div>
     </div>
 
-    <script type="module" src="./js/app.js?v=3"></script>
-    <script type="module" src="./js/video-popup.js?v=3"></script>
+    <!-- Aparece (solo mobile) al cerrar el pop-up, para volver a ver el vídeo -->
+    <button
+      type="button"
+      id="video-replay-btn"
+      class="video-replay-btn"
+      hidden
+      title="Volver a reproducir vídeo"
+      aria-label="Volver a reproducir vídeo"
+    >
+      <img src="./icons/flaticon/play.png" alt="" width="128" height="128" />
+    </button>
+
+    <script type="module" src="./js/app.js?v=4"></script>
+    <script type="module" src="./js/video-popup.js?v=5"></script>
     <script type="module">
       import { initConfetti } from './js/confetti.js?v=1';
-      import { initCountdown, initRoadmap, initScrollProgress } from './js/roadmap.js?v=3';
+      import { initCountdown, initRoadmap, initScrollProgress } from './js/roadmap.js?v=4';
       initConfetti();
       initCountdown();
       initRoadmap();

@@ -74,21 +74,19 @@ h2,
 }
 
 
-.site-logo-icon i {
+.site-logo-icon {
   display: block;
-  line-height: 1;
-}
-
-.site-logo-icon .bi::before {
-  vertical-align: 0;
+  width: auto;
+  height: clamp(72px, 12vw, 104px);
+  margin: 0 auto 0.1rem;
 }
 
 .confetti-btn {
   position: fixed;
   top: 1rem;
   right: 1rem;
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   border: 2px solid transparent;
   background:
@@ -107,11 +105,12 @@ h2,
   overflow: hidden;
 }
 
-.confetti-btn i {
+.confetti-btn img {
   position: relative;
   z-index: 1;
-  line-height: 1;
-  color: var(--accent-gold-dark);
+  display: block;
+  width: 24px;
+  height: 24px;
   transition: transform 260ms ease;
 }
 
@@ -128,14 +127,14 @@ h2,
   transform: rotate(360deg);
 }
 
-.confetti-btn.is-open i {
+.confetti-btn.is-open img {
   transform: rotate(-360deg);
 }
 
 .phone-panel {
   position: fixed;
   top: 1rem;
-  right: 4.9rem;
+  right: 4.5rem;
   width: min(232px, calc(100vw - 6.3rem));
   padding: 0.85rem 0.95rem;
   border-radius: 24px;
@@ -204,7 +203,7 @@ h2,
 
 @media (max-width: 640px) {
   .phone-panel {
-    top: 4.6rem;
+    top: 4.2rem;
     right: 0.9rem;
     width: min(220px, calc(100vw - 1.8rem));
   }
@@ -219,12 +218,31 @@ h2,
 }
 
 .site-date {
-  margin: 0.15rem 0 0;
-  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.2rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  color: var(--accent-gold-dark);
   font-weight: 700;
+}
+
+/* Filetes dorados a ambos lados de la fecha */
+.site-date::before,
+.site-date::after {
+  content: "";
+  width: clamp(28px, 8vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold));
+}
+
+.site-date::after {
+  transform: scaleX(-1);
 }
 
 main {
@@ -363,7 +381,8 @@ h1 {
 .carousel-track {
   display: flex;
   width: max-content;
-  animation: auto-carousel 34s linear infinite;
+  /* 15 fotos: misma velocidad de paso que antes con 7 (34s) */
+  animation: auto-carousel 73s linear infinite;
 }
 
 .carousel-slide {
@@ -609,7 +628,8 @@ h1 {
   position: fixed;
   inset: 0;
   z-index: 210;
-  display: none;
+  /* Mientras entra o sale (sin .is-visible) no debe interceptar toques */
+  pointer-events: none;
 }
 
 .video-popup[hidden] {
@@ -617,7 +637,7 @@ h1 {
 }
 
 .video-popup.is-visible {
-  display: block;
+  pointer-events: auto;
 }
 
 .video-popup__backdrop {
@@ -690,9 +710,65 @@ h1 {
   }
 }
 
-/* El pop-up de vídeo es solo para mobile */
+/* Botón para volver a ver el vídeo: gemelo del botón de teléfonos,
+   en la esquina superior izquierda. */
+.video-replay-btn {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgba(255, 252, 247, 0.96), rgba(255, 252, 247, 0.96)) padding-box,
+    linear-gradient(120deg, var(--band-grad-start), var(--band-grad-mid), var(--band-grad-end)) border-box;
+  box-shadow: 0 6px 20px rgba(80, 67, 171, 0.22);
+  color: var(--accent-gold-dark);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.video-replay-btn[hidden] {
+  display: none;
+}
+
+.video-replay-btn img {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.video-replay-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 30px rgba(80, 67, 171, 0.35);
+}
+
+.video-replay-btn:active {
+  transform: scale(0.95);
+}
+
+.video-replay-btn:focus-visible,
+.video-popup__close:focus-visible {
+  outline: 2px solid var(--band-grad-end);
+  outline-offset: 2px;
+}
+
+.video-popup__close:focus-visible {
+  outline-color: #fff;
+}
+
+/* El pop-up de vídeo y su botón son solo para mobile */
 @media (min-width: 769px) {
-  .video-popup {
+  .video-popup,
+  .video-replay-btn {
     display: none !important;
   }
 }
@@ -775,6 +851,11 @@ h1 {
   /* En mobile el CTA de asistencia ya vive en el grupo flotante inferior */
   .hero-actions [data-register-link] {
     display: none;
+  }
+
+  /* Sin botón debajo, la cuenta atrás no necesita su margen inferior */
+  .hero-content .countdown {
+    margin-bottom: 0.15rem;
   }
 
   .hero-actions .btn {
@@ -968,11 +1049,39 @@ h1 {
     color 300ms ease, box-shadow 300ms ease;
 }
 
+.stop-node img {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+/* Parada activa: el fondo sigue claro para que el icono a color se lea bien;
+   lo que cambia es el aro degradado. */
 .stop.is-active .stop-node {
-  background: linear-gradient(135deg, var(--band-grad-start), var(--band-grad-end));
-  color: #ffffff;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgba(255, 252, 247, 0.98), rgba(255, 252, 247, 0.98)) padding-box,
+    linear-gradient(135deg, var(--band-grad-start), var(--band-grad-end)) border-box;
   box-shadow: 0 8px 18px rgba(80, 67, 171, 0.36);
   transform: scale(1.08);
+}
+
+.preboda-eyebrow-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.site-credits {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  opacity: 0.85;
+}
+
+.site-credits a {
+  color: inherit;
 }
 
 .stop-card {
@@ -988,7 +1097,7 @@ h1 {
 }
 
 .roadmap.js-anim .stop:not(.is-active) .stop-node {
-  transform: scale(0.72);
+  transform: scale(0.86);
 }
 
 .stop-time {
@@ -1549,12 +1658,17 @@ h1 {
   .confetti-btn {
     top: 0.75rem;
     right: 0.75rem;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .confetti-btn img {
+    width: 21px;
+    height: 21px;
   }
 
   .phone-panel {
-    top: 4.1rem;
+    top: 3.7rem;
     right: 0.75rem;
     width: min(220px, calc(100vw - 1.5rem));
   }

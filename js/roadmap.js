@@ -1,4 +1,4 @@
-import { APP_CONFIG } from "./config.js";
+import { APP_CONFIG } from "./config.js?v=2";
 
 /**
  * Cuenta atrás animada hasta la ceremonia.

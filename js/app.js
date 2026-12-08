@@ -1,4 +1,4 @@
-import { APP_CONFIG } from "./config.js";
+import { APP_CONFIG } from "./config.js?v=2";
 import { mapRegistrationLinks } from "./form-link.js";
 import { submitRegistration, isSupabaseConfigured } from "./registration.js";
 

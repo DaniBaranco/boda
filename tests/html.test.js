@@ -16,7 +16,36 @@ test("index.html contiene elementos críticos", () => {
   assert.ok(content.includes("data-register-link"), "index.html debe contener enlaces de registro");
   assert.ok(content.includes("carousel-slide"), "index.html debe contener carousel");
   assert.ok(content.includes('class="site-logo-icon"'), "index.html debe contener el logo principal");
-  assert.ok(content.includes("bi-hearts"), "index.html debe usar el icono de corazones como logo");
+  assert.ok(content.includes("./images/Laurel_print.png"), "index.html debe usar Laurel_print.png como logo");
+  assert.ok(existsSync("images/Laurel_print.png"), "images/Laurel_print.png debe existir");
+});
+
+test("los favicons enlazados en index.html existen", () => {
+  const content = readFileSync("index.html", "utf-8");
+  ["icons/favicon-32.png", "icons/favicon-192.png", "icons/apple-touch-icon.png"].forEach((icon) => {
+    assert.ok(content.includes(`./${icon}`), `index.html debe enlazar ${icon}`);
+    assert.ok(existsSync(icon), `${icon} debe existir`);
+  });
+});
+
+test("los iconos de Flaticon existen y llevan su atribución", () => {
+  const content = readFileSync("index.html", "utf-8");
+  const icons = [...content.matchAll(/\.\/(icons\/flaticon\/[\w-]+\.png)/g)].map((match) => match[1]);
+  assert.ok(icons.length > 0, "index.html debe usar iconos de icons/flaticon/");
+  icons.forEach((icon) => assert.ok(existsSync(icon), `${icon} debe existir`));
+  // La licencia gratuita de Flaticon exige atribución visible en la página.
+  assert.ok(content.includes('href="https://www.flaticon.com/"'), "debe enlazar a Flaticon");
+  assert.ok(content.includes('href="https://www.magnific.com"'), "debe acreditar al autor de los iconos");
+});
+
+test("el pop-up de vídeo tiene botón de cierre y botón para volver a reproducir", () => {
+  const content = readFileSync("index.html", "utf-8");
+  const script = readFileSync("js/video-popup.js", "utf-8");
+  assert.ok(content.includes('class="video-popup__close"'), "el pop-up debe conservar su botón de cierre");
+  assert.ok(content.includes('id="video-replay-btn"'), "debe existir el botón de volver a reproducir");
+  assert.ok(content.includes('aria-label="Volver a reproducir vídeo"'), "el botón de repetir debe ser accesible");
+  assert.ok(script.includes("video?.pause()"), "al cerrar el pop-up el vídeo debe detenerse");
+  assert.ok(script.includes("#video-replay-btn"), "el script debe gestionar el botón de repetir");
 });
 
 test("las rutas de imágenes en HTML son correctas", () => {
